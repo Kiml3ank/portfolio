@@ -22,9 +22,9 @@ const PROJECTS = [
   },
   {
     area: 'dev', title: 'DuayChai Station POS', category: 'Web app', year: '2026',
-    summary: 'Tablet & phone ordering app for a Lao coffee shop: try the live demo (PIN 1234).',
-    desc: 'A staff ordering app for DuayChai Station, a coffee shop in Laos, for tablet and phone. Staff sign in with a PIN, browse drinks by category or search, customise each drink (temperature, size, sweetness, milk, extra shots, notes) with the price updating live, and build a dine-in or takeaway order. Checkout takes cash (quick amounts, keypad, live change), card or LaoQR. Lao interface, kip with 10% VAT included, installable as a PWA. Live demo: pick a name and enter PIN 1234.',
-    stack: ['JavaScript', 'HTML / CSS', 'PWA', 'Responsive UI', 'Lao localisation'],
+    summary: 'iPad POS for a Lao coffee shop: LaoQR slip check, owner dashboard, works offline (demo PIN 1234).',
+    desc: 'A point-of-sale system for DuayChai Station, a coffee shop in Laos, installed on the iPad home screen. Staff sign in with their own PIN (asked again after leaving the app), pick drinks from photo cards, customise them (temperature, size, sweetness, milk, extra shots and any option groups the owner adds) and check out by cash, card or LaoQR. For LaoQR, staff photograph the customer\'s bank slip; the app reads the slip\'s QR in the browser (BCEL One and Indochina Bank) and blocks a slip that was already used on another bill. Bills are numbered by day (03122026-1), shown on screen and printed by AirPrint with the shop logo. The owner area has a dashboard with charts (sales vs the previous period, sales by hour, payment mix, best sellers, staff), expenses and profit, orders with reprint and void, and editors for the menu, categories, option groups, staff and settings. A Node.js + SQLite server keeps all data in the cloud; the iPad queues bills while offline and syncs them later, and updates itself when a new version is deployed. Lao interface, kip with 10% VAT included. Live demo (no server, data stays on the device): pick a name and enter PIN 1234.',
+    stack: ['JavaScript', 'HTML / CSS', 'PWA (offline)', 'Node.js', 'SQLite', 'IndexedDB sync', 'QR reading (jsQR)', 'Charts (SVG)', 'Lao localisation'],
     image: 'images/dev/duaychai-pos.jpg',
     logo: 'images/dev/duaychai-logo.png',   // home-page card shows the shop logo
     demo: 'https://kiml3ank.github.io/DuayChai-Station-POS/',
