@@ -25,11 +25,12 @@ const PROJECTS = [
   },
   {
     area: 'dev', title: 'LAORUM POS', category: 'Thesis project', year: '2026',
-    summary: 'Four connected screens: QR ordering, staff POS, kitchen display and admin.',
+    summary: 'Four connected screens: QR ordering, staff POS, kitchen display and admin (live demo, PIN 1234).',
     desc: 'My thesis project: a web POS for restaurant and drink chains with several branches. Four screens share one dataset and update in real time (SSE): customers order from a QR code at the table, staff run tables, takeaway, payments, receipts and shifts on the POS, the kitchen display tracks tickets by station, and the admin back office manages menu, staff, promotions, reports with CSV export, an audit log and cross-branch comparison. I designed the database and the backend logic. Newer work adds a demo payment flow, a bill-status QR for guests, self device setup, a serve screen, a tablet POS layout and installing as an app (PWA). Bilingual UI (Vietnamese / English).',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Docker', 'PWA'],
     image: 'images/dev/restaurant-pos.jpg',
     logo: 'images/dev/laorum-pos-logo.png', logoBg: '#F7F5EF', logoSize: 'cover',
+    demo: 'https://kiml3ank.github.io/LAORUM-POS-Demo/',   // browser-only demo (the real system needs a server)
     link: 'https://github.com/Kiml3ank/POS-Restaurant'
   },
   {
