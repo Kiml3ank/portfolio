@@ -14,6 +14,16 @@ const ACCENTS = ['#d42f24', '#2f6fd4', '#1f9a5b', '#8a3fd1'];
               logoSize = CSS background-size, logoPixel = true for pixel art (keeps it sharp) */
 const PROJECTS = [
   {
+    area: 'dev', title: 'KDC STK Count', category: 'Mobile / web app', year: '2026',
+    summary: 'Car-yard stock count: type the last 6 of a frame number and the car is ticked off the ERP list.',
+    desc: 'A stock-count app for a car yard, built to replace ticking printed ERP sheets by hand. The admin imports the ERP Excel stock report; the app finds the columns itself and shows what changed since the last import (new frames, updated cars, cars gone from the ERP). Checkers pick showrooms and start a count, then type the last 6 characters of a frame number: with one match the car is marked found where the ERP says, with Undo and Change spot. A car found in another showroom is flagged as wrong park and, when the count is closed, goes on a correction list for the ERP, which the next import marks as done. Motorbikes are counted per model by quantity. The report exports Excel in the ERP’s own columns, a PDF and a short summary for the director. It runs two ways from the same screens: a web app with a Node.js + SQLite server and logins (admin, checker, manager) for several checkers on the office Wi-Fi, and an Android app that works with no server or internet and keeps the data on the phone. Taps are offline-safe: each has an ID and a device time, so resends are ignored and a late tap never undoes a newer one. Lao / English. Live demo (data stays in your browser): type any name, then tap Try with sample data.',
+    stack: ['JavaScript', 'HTML / CSS', 'Node.js', 'SQLite', 'IndexedDB', 'PWA (offline)', 'Android (WebView, Java)', 'Excel import / export', 'Lao localisation'],
+    image: 'images/dev/kdc-stk-count.jpg',
+    logo: 'images/dev/kdc-stk-logo.png', logoBg: '#FBF9F4', logoSize: 'auto 72%',
+    demo: 'https://kiml3ank.github.io/KDC-STK-Count/',
+    link: 'https://github.com/Kiml3ank/KDC-STK-Count'
+  },
+  {
     area: 'dev', title: 'Multi-branch Restaurant POS', category: 'Web app', year: '2026',
     summary: 'Four connected screens: QR ordering, staff POS, kitchen display and admin.',
     desc: 'A web POS for restaurant and drink chains with several branches. Four screens share one dataset and update in real time (SSE): customers order from a QR code at the table, staff run tables, takeaway, payments, receipts and shifts on the POS, the kitchen display tracks tickets by station, and the admin back office manages menu, staff, promotions, reports with CSV export, an audit log and cross-branch comparison. I designed the database and the backend logic. Newer work adds a demo payment flow, a bill-status QR for guests, self device setup, a serve screen, a tablet POS layout and installing as an app (PWA). Bilingual UI (Vietnamese / English).',
