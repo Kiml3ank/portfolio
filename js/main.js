@@ -61,10 +61,16 @@
     $('#m-desc').textContent = p.desc || '';
     const th = $('#m-thumb');
     th.innerHTML = ''; th.style.backgroundImage = '';
-    th.classList.toggle('full', !!(p.image && p.full));
-    if (p.image && p.full) { const im = el('img'); im.src = p.image; im.alt = p.title; th.appendChild(im); }   // gallery: whole image
-    else if (p.image) th.style.backgroundImage = `url('${p.image}')`;
-    else th.textContent = (p.stack || []).join(' · ') || (p.category || '').toUpperCase();
+    th.style.backgroundColor = '';
+    th.classList.toggle('full', !!p.image);
+    th.classList.toggle('logo', !p.image && !!p.logo);
+    th.classList.toggle('empty', !p.image && !p.logo);
+    if (p.image) {                    // always the whole image: screenshots are wider than 16:9, a crop cut their edges off
+      const im = el('img'); im.src = p.image; im.alt = p.title; th.appendChild(im);
+    } else if (p.logo) {              // no screenshot: the project's logo on its own colour, like the card
+      const im = el('img', p.logoPixel ? 'pixel' : ''); im.src = p.logo; im.alt = ''; th.appendChild(im);
+      th.style.backgroundColor = p.logoBg || '#f1f0ec';
+    } else th.textContent = (p.stack || []).join(' · ') || (p.category || '').toUpperCase();
     const st = $('#m-stack'); st.innerHTML = '';
     (p.stack || []).forEach(t => st.appendChild(el('span', '', t)));
     const l = $('#m-link'), href = p.demo || p.link; l.hidden = !href;
